@@ -1,0 +1,102 @@
+{
+  "title": "Torrey Pines — Going & Alternatives",
+  "travel_date": "2026-11-28",
+  "no_timetable": true,
+  "summary": {
+    "approved": 3,
+    "unchecked": 5,
+    "total": 8
+  },
+  "selection_policy": "Unchecked is not rejected. Preserve earlier exclusions and all other city decisions.",
+  "cross_list_note": "Torrey Pines State Beach also appears under Del Mar; count as one physical destination.",
+  "places": [
+    {
+      "city": "Torrey Pines",
+      "place": "Torrey Pines State Beach",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Coastal beach with sandstone bluffs; approved under Del Mar.",
+      "duplicate_group": "torrey-pines-state-beach",
+      "parking": "North/South beach lots, paid day-use parking.",
+      "access": "Beach remains separate from main reserve construction closure; verify State Parks alerts.",
+      "vegetarian": "Bring food; nearby restaurants."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Torrey Pines Gliderport",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Torrey Pines Tandem Paragliding Experience",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Cliffhanger Café",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Cliff-top café next to paragliding launch area.",
+      "duplicate_group": "",
+      "parking": "Gliderport shared parking lot.",
+      "access": "Regular 10 a.m.–sunset; weather or holiday changes possible.",
+      "vegetarian": "Ask about vegetarian sandwiches, salads and pizzas."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Torrey Pines Reserve Extension Trails",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Torrey Pines Golf Course & Driving Range",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Black's Beach viewpoint from Gliderport",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "View down to Black’s Beach from designated Gliderport overlook; no steep descent.",
+      "duplicate_group": "",
+      "parking": "Gliderport designated parking lot.",
+      "access": "Outdoor viewpoint conditional on weather and safe access.",
+      "vegetarian": "Cliffhanger Café nearby."
+    },
+    {
+      "city": "Torrey Pines",
+      "place": "Los Peñasquitos Lagoon viewpoint",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    }
+  ]
+}

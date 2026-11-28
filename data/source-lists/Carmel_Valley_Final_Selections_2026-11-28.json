@@ -1,0 +1,267 @@
+{
+  "title": "Carmel Valley — Going & Alternatives",
+  "travel_date": "2026-11-28",
+  "no_timetable": true,
+  "summary": {
+    "approved": 6,
+    "unchecked": 17,
+    "total": 23
+  },
+  "selection_policy": "Unchecked is not rejected. Preserve earlier exclusions and all other city decisions.",
+  "cross_list_note": "Del Mar Highlands Town Center is a Carmel Valley approval, separate from Del Mar city.",
+  "places": [
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Del Mar Highlands Town Center",
+      "status": "approved",
+      "source": "Explicit November 28 2026 updated choices",
+      "note": "Not in Del Mar city proper",
+      "duplicate_group": "",
+      "parking": "",
+      "access": "",
+      "vegetarian": ""
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "One Paseo",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Open-air retail and dining district.",
+      "duplicate_group": "",
+      "parking": "One Paseo garages and signed retail parking.",
+      "access": "Regular shop hours vary; holiday schedule may differ.",
+      "vegetarian": "Vegetarian menus available in several restaurants."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "One Paseo Annual Tree Lighting & Holiday Band",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "26-foot tree lighting and holiday music; event listing 5:30–7:30 p.m.",
+      "duplicate_group": "",
+      "parking": "One Paseo retail parking; crowded during event.",
+      "access": "Saturday Nov 28 listed; confirm organizer event status.",
+      "vegetarian": "Nearby retail food options."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "One Paseo Outdoor Art Walk",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Sky Deck at Del Mar Highlands",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Cinépolis Luxury Cinemas",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Pigment at One Paseo",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Plants, gifts, books and curated decor.",
+      "duplicate_group": "",
+      "parking": "One Paseo parking.",
+      "access": "Retail store hours and Thanksgiving-weekend opening need checking.",
+      "vegetarian": "Not a food destination."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "The Village at Pacific Highlands Ranch",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Neighborhood shopping and dining center.",
+      "duplicate_group": "",
+      "parking": "On-site retail parking.",
+      "access": "Shops individually set holiday hours.",
+      "vegetarian": "Several nearby vegetarian possibilities."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Los Peñasquitos Canyon Preserve",
+      "status": "approved",
+      "source": "Explicit Nov 28 2026 selection",
+      "note": "Large canyon hiking preserve with creek and waterfall.",
+      "duplicate_group": "",
+      "parking": "Designated trailheads; check location and fees.",
+      "access": "2026 wildfire-related trail closures; call rangers and check access before going.",
+      "vegetarian": "Bring vegetarian food/water."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Parakeet Cafe",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Blue Bottle Coffee",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Philz Coffee",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Parfait Paris",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Salt & Straw",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "SusieCakes",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "North Italia",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Postino",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "CAVA",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Kiin Extraordinary Thai",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Ambrogio15",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Marufuku Ramen",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Culinary Dropout",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    },
+    {
+      "city": "Carmel Valley / Del Mar Highlands",
+      "place": "Mendocino Farms",
+      "status": "unchecked",
+      "source": "Carmel Valley / Torrey Pines research; left unchecked",
+      "note": "Researched visitor option; see original Carmel Valley / Torrey Pines destination review.",
+      "duplicate_group": "",
+      "parking": "Use posted public or customer parking.",
+      "access": "Saturday Nov 28 hours/availability require confirmation.",
+      "vegetarian": "Confirm vegetarian choices where relevant."
+    }
+  ]
+}

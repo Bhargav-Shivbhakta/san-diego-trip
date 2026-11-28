@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SD County Road Trip</title>
+<meta name="description" content="Interactive 2-day San Diego County road trip from SDSU: Oceanside and the coast, then Potato Chip Rock, Julian and Anza-Borrego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/*LEAFLET_CSS*/.b.dy{background:#fff4e6;color:#b45309;border-color:#f6c58f}
+.near{margin-top:12px;border:1px solid #cfe3e6;border-radius:12px;background:#f3fafb}
+.near summary{cursor:pointer;padding:10px 12px;font-weight:600;color:#0b5563;list-style:none}.near summary::-webkit-details-marker{display:none}
+.near summary .nc{font-weight:500;color:var(--mute);margin-left:6px;font-size:12.5px}.near[open] summary{border-bottom:1px solid #cfe3e6}
+.near ul{list-style:none;margin:0;padding:6px 8px;display:grid;gap:6px}.near li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 10px;border:1px solid #e6eef0}
+.near .nst{font-size:11.5px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:99px;background:#fff4d6;color:#7a5a00}
+.near .ns-rejected .nst{background:#fde8e8;color:#9b1c1c}.near .ns-unavailable .nst{background:#eee;color:#555}.near .ns-going .nst{background:#e8f1ff;color:#1d4ed8}
+.near .nb{flex:1;min-width:0}.near .nb b{display:block;font-size:14px}.near .nb small{color:var(--mute);font-size:12px;line-height:1.35;display:block}
+.near li .b{white-space:nowrap}@media(max-width:560px){.near li{flex-wrap:wrap}.near li .b{width:100%}}
+#nearView .nearhead{background:#fff;border:1px solid #e3ecef;border-radius:16px;padding:16px;margin-bottom:12px}
+.nearctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.nearctl select{padding:8px;border-radius:10px;border:1px solid #cfdde2;font:inherit;max-width:240px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #cfdde2;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer}.chip[aria-pressed=true]{background:#0b5563;color:#fff;border-color:#0b5563}
+.nearlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.nr{display:flex;gap:12px;background:#fff;border:1px solid #e3ecef;border-radius:14px;padding:10px}
+.nth{width:96px;height:96px;flex:none;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#d8eef2,#fde9cf);display:grid;place-items:center;font-size:34px}.nth img{width:100%;height:100%;object-fit:cover}
+.nr .nb{flex:1;min-width:0}.nt{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.nt b{font-size:15.5px}
+.nr .nst{font-size:11.5px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:99px;background:#fff4d6;color:#7a5a00}.nr.ns-going .nst{background:#dcfce7;color:#166534}.nr.ns-rejected .nst{background:#fde8e8;color:#9b1c1c}.nr.ns-unavailable .nst{background:#eee;color:#555}
+.nd{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--mute);margin:4px 0}.nd .dist{font-weight:800;color:#0b5563}.nr small{color:var(--mute);font-size:12px;display:block}.nr .acts{margin-top:8px}
+@media(max-width:560px){.nth{width:72px;height:72px}}
+</style>
+<style>
+/*
+VOICE: upbeat road-trip companion, built for a phone in the passenger seat
+IDEA: a living itinerary: cards you can drop, restore and drag, with times that recalculate
+PICTURE: sunrise-over-the-Pacific hero, then the live map + photo timeline
+COLOUR and TYPE: deep Pacific navy, turquoise, sunset coral, desert orange for Day 2; Sora + Inter
+LAYOUT: hero, sticky day switch + view tabs, stats strip, map | timeline, board view, essentials
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f7f8,#071a24);--card:light-dark(#fff,#0e2836);--card2:light-dark(#f0f5f6,#123342);--ink:light-dark(#0b2230,#e9f2f5);--mute:light-dark(#5b6f79,#9bb3bf);
+--line:light-dark(#dfe8eb,#1d4152);--teal:#0f8b8d;--teal2:#13b5a7;--coral:#ff6b4a;--sun:#ffb347;--desert:#e07a1f;--rose:#e2557a;--amber:#d99a17;--slate:#7b8a94;--ok:#16a06a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.12;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#0a2a4a 0%,#14527a 45%,#ff8a5c 78%,#ffc36b 100%);padding:clamp(28px,5vw,60px) max(5vw,16px) 120px}
+.hero h1{font-size:clamp(34px,6vw,60px);font-weight:800;max-width:14ch;position:relative;z-index:2;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero p{max-width:58ch;font-size:17px;position:relative;z-index:2;opacity:.95;margin:12px 0 18px}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
+.hero .chip{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.hero svg{position:absolute;inset:auto 0 0 0;width:100%;height:170px;z-index:1}
+.sunball{animation:rise 6s ease-out both}
+@keyframes rise{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sunball{animation:none}}
+/* TOP BAR */
+.bar{position:sticky;top:0;z-index:1200;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1300px;margin:auto;padding:10px max(3vw,12px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;border-radius:10px;padding:9px 14px;font-weight:600;min-height:40px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(15,139,141,.35)}
+.seg.days button[data-day="2"][aria-pressed=true]{background:var(--desert);box-shadow:0 4px 12px rgba(224,122,31,.35)}
+.bar .sp{flex:1}
+.iconbtn[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 12px;min-height:40px;font-weight:600;font-size:14px}
+/* STATS */
+main{max-width:1300px;margin:0 auto;padding:16px max(3vw,12px) 60px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:6px 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font:800 clamp(22px,3vw,28px) Sora,sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.daytitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 10px}
+.daytitle h2{font-size:clamp(24px,3.4vw,34px)}
+.daytitle small{color:var(--mute)}
+/* PLAN LAYOUT */
+.plan{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:1000px){.plan{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.mapwrap{position:sticky;top:76px;align-self:start}}
+#map{height:clamp(300px,58vh,640px);border-radius:20px;border:1px solid var(--line);background:#cfe6ee}
+.maplegend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--mute);margin-top:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.mk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 12px Sora,sans-serif;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.mk.orig{background:#fff7d6!important;color:#b45309;border:2px solid #f59e0b;width:26px;height:26px;font-size:13px}
+.mk.orig.off{opacity:.55;filter:grayscale(.6)}
+.maplegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:8px;align-items:center}
+.maplegend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.mk.maybe{background:#fff!important;color:#7a5a00;border:2px dashed var(--amber);width:22px;height:22px;font-size:0}
+/* TIMELINE */
+.tl{list-style:none;margin:0;padding:0}
+.leg{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13px;margin:6px 0 6px 18px;padding-left:22px;border-left:3px dotted var(--line);min-height:28px}
+.leg b{color:var(--ink);font-weight:600}
+.leg .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+.cardx{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 24px rgba(10,40,60,.07);transition:transform .2s,box-shadow .2s}
+.cardx:hover{box-shadow:0 10px 32px rgba(10,40,60,.13)}
+.cardx.now{box-shadow:0 0 0 3px var(--coral),0 10px 30px rgba(255,107,74,.25)}
+.cardx.done{opacity:.6}
+.cardx.done .gal,.cardx.done .facts,.cardx.done .desc,.cardx.done .warn,.cardx.done .tags,.cardx.done .choices{display:none}
+.gal{position:relative;background:linear-gradient(135deg,#1b6c8a,#ff9a6b)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:16/8;max-height:340px}
+.track::-webkit-scrollbar{display:none}
+.track>*{flex:0 0 100%;scroll-snap-align:start;position:relative}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:grid;place-items:center;color:#fff;text-align:center;padding:16px;height:100%}
+.ph .em{font-size:44px;display:block}
+.ph b{font:700 20px Sora,sans-serif;display:block;margin-top:6px}
+.ph small{opacity:.85}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);border:0;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:20px;display:grid;place-items:center}
+.gnav.p{left:10px}.gnav.n{right:10px}
+.gcount{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:999px;padding:3px 9px}
+.credit{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;border-radius:6px;padding:2px 7px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{position:absolute;left:12px;top:12px;background:var(--teal);color:#fff;font:800 15px Sora,sans-serif;border-radius:12px;padding:5px 10px;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.d2 .num{background:var(--desert)}
+.handle{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);color:#0b2230;border:0;border-radius:10px;padding:6px 10px;font-weight:700;font-size:13px;cursor:grab;touch-action:none}
+.cb{padding:14px 16px 16px}
+.trow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.time{font:800 22px Sora,sans-serif;color:var(--teal);white-space:nowrap}
+.d2 .time{color:var(--desert)}
+.cb h3{font-size:20px}
+.area{color:var(--mute);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.tag.hot{background:#ffe5dc;color:#9a2d12;border-color:#ffc9b7}
+.tag.flag{background:#fff3d6;color:#7a4b00;border-color:#f4d58b}
+.tag.bad{background:#ffe0e8;color:#8a1538;border-color:#f6b3c6}
+@media (prefers-color-scheme:dark){.tag.hot{background:#47231a;color:#ffc9b7;border-color:#6b3424}.tag.flag{background:#3f300d;color:#ffd98a;border-color:#6b5317}.tag.bad{background:#46172a;color:#ffb8cc;border-color:#6d2440}}
+.desc{margin:6px 0 10px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;font-size:14.5px}
+.facts div{background:var(--card2);border-radius:12px;padding:8px 10px}
+.facts i{font-style:normal;display:block;font-size:12px;color:var(--mute);font-weight:600}
+.warn{margin-top:10px;background:light-dark(#fff1ec,#3a1d14);border-radius:12px;padding:8px 11px;font-size:14.5px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.b{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 13px;min-height:42px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.b.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.b.rm{color:var(--rose);border-color:color-mix(in srgb,var(--rose) 40%,var(--line))}
+.b.mb{color:#9a6a00;border-color:color-mix(in srgb,var(--amber) 45%,var(--line))}
+.b.rs{background:var(--ok);border-color:var(--ok);color:#fff}
+.pickhead{font-weight:700;font-size:13px;color:var(--coral);margin-bottom:4px}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.choice{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:600;min-height:38px}
+.choice[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.sortable-ghost{opacity:.35}
+.sortable-chosen .cardx{transform:scale(1.01)}
+/* BOARD */
+.boardtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.boardtools input,.boardtools select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;flex:1 1 180px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+.col{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:12px}
+.col h3{font-size:17px;display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}
+.col h3 .n{font:700 13px Inter;border-radius:999px;padding:2px 9px;color:#fff}
+.col.going h3 .n{background:var(--teal)}.col.maybe h3 .n{background:var(--amber)}.col.rejected h3 .n{background:var(--rose)}.col.unavailable h3 .n{background:var(--slate)}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
+.thumb{width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,#1b6c8a,#ff9a6b);overflow:hidden;display:grid;place-items:center;font-size:26px}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item h4{font-size:15px}
+.item p{margin:2px 0 6px;font-size:13px;color:var(--mute)}
+.item .acts{margin-top:4px;gap:6px}
+.item .b{min-height:36px;padding:6px 10px;font-size:13px}
+.why{font-size:12.5px;color:var(--rose)}
+/* INFO */
+section.info{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:22px}
+section.info h2{font-size:24px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.grid3 h3{font-size:16px;margin:4px 0}
+.grid3 ul{margin:0;padding-left:18px}.grid3 li{margin:3px 0}
+.alert{background:linear-gradient(90deg,#fff1ec,#fff8e7);border:1px solid #ffd2c2;border-radius:18px;padding:12px 16px;margin-bottom:14px;color:#4a2414}
+@media (prefers-color-scheme:dark){.alert{background:#2b1a14;border-color:#5a2f22;color:#ffd9cc}}
+.alert summary{font-weight:700;cursor:pointer;min-height:28px}
+.alert ul{margin:8px 0 0;padding-left:18px}
+/* TOAST */
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:#0b2230;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:3000;max-width:min(560px,92vw);transition:transform .3s}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast button{background:var(--coral);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;min-height:38px}
+.hidden{display:none!important}
+.sm{display:none}
+@media(max-width:640px){.lg{display:none}.sm{display:inline}.bar .in{gap:6px;padding:8px 10px}.seg button{padding:8px 10px}.bar .sp{display:none}.iconbtn{padding:8px 9px}.bar .in{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar .in>*{flex:none}.seg button{font-size:14px}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 16px}
+@media(max-width:600px){.track{aspect-ratio:4/3}.cb h3{font-size:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>San Diego County, top to bottom</h1>
+  <p>Day 1 covers your approved Oceanside list in the morning and your approved Carlsbad list in the afternoon, then one sweep with no backtracking: Escondido → San Marcos → down to Encinitas → Cardiff → Solana Beach → Del Mar → home. ⭐ stars on the map mark my original plan picks, so none of them get lost. Day 2 heads up Potato Chip Rock, then to Julian's pie and the desert sculptures, and you're back at SDSU both nights. Everything on your lists is in, so decide on the go. Turn on <b>▶ Live</b>, tap <b>Mark done</b> or <b>✕ Remove</b> as you move, and the rest of the day re-times from now with ⚠️ warnings for anything that will be closed.</p>
+  <div class="chips">
+    <span class="chip">🏁 5:00 AM from SDSU</span><span class="chip">🌅 Sunrise ≈ 6:30</span><span class="chip">🌇 Sunset ≈ 4:43</span><span class="chip">🥗 All-veg food picks</span><span class="chip">🚫🍺 No bar stops</span>
+  </div>
+  <svg viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+    <circle class="sunball" cx="880" cy="92" r="58" fill="#ffd27a" opacity=".95"/>
+    <path d="M0 110 Q150 80 300 108 T600 104 T900 110 T1200 100 V170 H0Z" fill="#0f8b8d" opacity=".55"/>
+    <path d="M0 130 Q200 105 400 128 T800 126 T1200 122 V170 H0Z" fill="#0b5f78" opacity=".8"/>
+    <path d="M0 150 Q250 132 500 150 T1000 146 T1200 144 V170 H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<div class="bar"><div class="in">
+  <div class="seg days" role="group" aria-label="Day">
+    <button data-day="1" aria-pressed="true">Day 1<span class="lg"> · Coast</span></button>
+    <button data-day="2" aria-pressed="false">Day 2<span class="lg"> · Desert</span></button>
+  </div>
+  <div class="seg views" role="group" aria-label="View">
+    <button data-view="plan" aria-pressed="true">🗺️ Plan</button>
+    <button data-view="near" aria-pressed="false">📍 <span class="lg">Near me</span><span class="sm">Near</span></button>
+    <button data-view="board" aria-pressed="false">🗂️ <span class="lg">Going / Maybe / Rejected</span><span class="sm">Lists</span></button>
+  </div>
+  <span class="sp"></span>
+  <button class="iconbtn" id="liveBtn" aria-pressed="false" title="Re-time the rest of the day from now">▶<span class="lg"> Live</span></button>
+  <button class="iconbtn" id="nowBtn" aria-label="What's next">⏱<span class="lg"> What's next</span></button>
+  <button class="iconbtn" id="copyBtn" aria-label="Copy plan">📋<span class="lg"> Copy plan</span></button>
+  <button class="iconbtn" id="resetBtn" aria-label="Reset">↺<span class="lg"> Reset</span></button>
+</div></div>
+
+<main>
+  <details class="alert" open>
+    <summary>⚠️ Heads-up: closures and changes we found</summary>
+    <ul>
+      <li><b>HomeState</b> closed in Feb 2026. <b>Blackmarket Bakery's</b> space is now <b>PopUp Bagels</b>.</li>
+      <li><b>Top Gun House</b> is at <b>216 N Pacific St</b>. Its gelato shop (An's Gate D5) opens around <b>noon</b> on Saturdays.</li>
+      <li><b>Sea Hive</b> is open <b>10:30–5</b>. The <b>Greetings from Oceanside</b> mural is painted on its wall.</li>
+      <li><b>Oceanside Pier's</b> far west end is still closed after the fire.</li>
+      <li><b>Day 1 has every approved stop from all 8 city lists in it</b>, which is far more than one day. Use ▶ Live, ✕ Remove and 📅 Move to Day 2 as you go. Watch the ⛔ and ⚠️ tags.</li><li><b>Coast bookings:</b> Lightscape needs an evening ticket (Nov 28 reported sold out). The Mudd House mug class is 10:30–noon only, booking needed. Free Flight bird sanctuary needs a reservation. Queen Califia closes at 2 PM.</li><li><b>Pacifica Del Mar</b> has announced it closes in December; confirm it's open.</li>
+      <li><b>Carlsbad:</b> the Mochi Matcha pop-up ends at <b>2 PM</b> and Hinar ends at <b>4 PM</b> (both today only, per your list). The Museum of Making Music and Leo Carrillo Ranch both <b>close at 5 PM</b>. The Outlets are open until 8 PM (maybe later this weekend).</li>
+      <li><b>Torrey Pines Reserve trails</b> are closed until about Feb 2027, but the beach is open.</li>
+      <li><b>Encinitas gardens</b> open 9 AM Sat and 11 AM Sun, and are closed Mondays.</li>
+      <li><b>Font's Point</b> is deep sand, so only go with a 4×4. <b>Queen Califia</b> isn't open Sundays.</li>
+    </ul>
+  </details>
+
+  <div class="stats" id="stats"></div>
+
+  <section id="planView">
+    <div class="daytitle"><h2 id="dayTitle"></h2><small id="daySub"></small></div>
+    <div class="plan" id="planWrap">
+      <div class="mapwrap">
+        <div id="map" role="img" aria-label="Map of the day's stops"></div>
+        <div class="maplegend"><span><i style="background:var(--ocean)"></i>Numbered = in today's plan</span><span><i style="background:#fff7d6;border:2px solid #f59e0b"></i>⭐ My original plan (not in today's route)</span><span><i style="background:#fff;border:2px dashed var(--amber)"></i>Maybe</span></div>
+        <div class="maplegend"><span><span class="dot" style="background:var(--teal)"></span>In plan (numbered)</span><span><span class="dot" style="background:#fff;border:2px dashed var(--amber)"></span>Maybe (tap to add)</span><span>Dotted line = stop order, not roads</span></div>
+      </div>
+      <div>
+        <ol class="tl" id="timeline"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="nearView" class="hidden">
+    <div class="nearhead"><div><h2>📍 What's near me?</h2><p class="area">Every place from all your lists (Going, Maybe, Rejected, Closed), sorted by distance. Tap ＋ to add one to the plan; it slots in by location.</p></div>
+      <div class="nearctl"><button class="b go" id="gpsBtn">📡 Use my location</button>
+        <label>or near <select id="refSel"></select></label>
+        <label>within <select id="radSel"><option>1</option><option selected>3</option><option>5</option><option>10</option><option>25</option><option value="999">any</option></select> km</label></div>
+      <div class="chips" id="nearChips"></div><p class="area" id="nearMsg"></p></div>
+    <ul class="nearlist" id="nearList"></ul>
+  </section>
+  <section id="boardView" class="hidden">
+    <div class="daytitle"><h2>Everything for <span id="boardDay"></span></h2><small>Restore any place and it slots into the plan at the right spot on the route.</small></div>
+    <div class="boardtools">
+      <input id="q" type="search" placeholder="Search places, food, shopping…" aria-label="Search">
+      <select id="areaSel" aria-label="Area"><option value="">All areas</option></select>
+      <select id="catSel" aria-label="Category"><option value="">All categories</option></select>
+    </div>
+    <div class="cols" id="cols"></div>
+  </section>
+
+  <section class="info" id="essentials">
+    <h2>Essentials</h2>
+    <div class="grid3">
+      <div><h3>⛽ Gas</h3><ul><li>Fill up the night before, because few stations are open at 4:45 AM.</li><li>Day 2: <b>top up in Ramona</b>. Gas in Julian and Borrego is limited and pricey.</li></ul>
+      <h3>🚻 Restrooms</h3><ul><li>Each card lists the nearest one. Beach parks and lifeguard areas along the coast all have them.</li><li>The Potato Chip Rock lot's restrooms open at sunrise.</li></ul></div>
+      <div><h3>🥗 Vegetarian tips</h3><ul><li>Ask for "no meat, no chicken broth, no fish sauce."</li><li>Refried beans and pie crust can contain lard, so ask first.</li><li>Convoy St and the Del Mar market have the most veg choices.</li></ul>
+      <h3>💵 Money</h3><ul><li>Meters in Oceanside and Del Mar, $5 at the Mt. Woodson lot, and about $10–15 per person at the Julian mine.</li></ul></div>
+      <div><h3>🎒 Pack</h3><ul><li>Layers (Julian is cold at 4,200 ft), headlamps, 2 L of water each, sunscreen</li><li>Offline Google Maps for Julian and Borrego, plus a power bank</li></ul>
+      <h3>⚠️ Safety</h3><ul><li>Stay off jetties, cliff edges and the Del Mar railroad tracks.</li><li>Drive the mountain roads home slowly, and share the driving.</li></ul></div>
+    </div>
+  </section>
+  <section class="info" id="share">
+    <h2>Share it</h2>
+    <p>This whole site is one file, <code>index.html</code>. To get a link: on <b>github.com</b>, create a <b>New repository</b> (Public), choose <b>Add file → Upload files</b> and upload index.html, then go to <b>Settings → Pages</b>, choose <b>Deploy from branch: main / root</b> and save. Your link will be <code>https://YOUR-NAME.github.io/REPO/</code>.</p>
+    <p class="area">Your edits (removing, restoring, reordering) are saved in your own browser. Use <b>Copy plan</b> to send the final list to friends.</p>
+  </section>
+</main>
+<footer>Photos come live from Wikimedia Commons and the image links in your list. They appear when the page is opened in a normal browser with internet. Times are estimates for light traffic.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="undoBtn">Undo</button></div>
+
+<script>/*LEAFLET_JS*/</script>
+<script>/*SORTABLE_JS*/</script>
+<script>/*CARLSBAD_JS*/
+/*DATA_JS*/</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toMin=hm=>{if(!hm)return null;const[h,m]=hm.split(":").map(Number);return h*60+m};
+const fmt=m=>{m=Math.round(m);let h=Math.floor(m/60)%24,mm=m%60;const ap=h>=12?"PM":"AM";h=h%12||12;const dd=Math.floor(m/1440);return `${h}:${String(mm).padStart(2,"0")} ${ap}${dd>0?` (+${dd} day${dd>1?"s":""})`:""}`};
+const dur=m=>m>=60?`${Math.floor(m/60)} h ${m%60?m%60+" min":""}`.trim():`${m} min`;
+const EMO={Landmark:"🏛️",Scenic:"🌊","Photo spot":"📸",Restaurant:"🍽️",Activity:"🎟️",Art:"🎨","Film landmark":"🎬",Dessert:"🍦",Café:"☕",Neighbourhood:"🏘️",Architecture:"🏰",Culture:"🖼️",Music:"🎶",Ambience:"🔥","Food experience":"🥯","Food & shopping":"🛍️",Shopping:"🛍️",Nature:"🦢",Walk:"🚶",Garden:"🪷","Scenic drive":"🚗",Park:"🌳",Hike:"🥾",Beach:"🏖️",Viewpoint:"🌅",Dinner:"🍜",Market:"🧺",Event:"🎉",Bakery:"🥐",History:"⛏️",Museum:"🏛️",Farm:"🌻","Shop / info":"ℹ️",Food:"🥧","Food / fuel":"⛽",Desert:"🌵","Art garden":"🪩",District:"🏘️",Experience:"🔥","Saturday pop-up":"🍵","Café / brunch":"🥞","Restaurant / ambience":"🍽️","Shopping / district":"🛍️","Food hall / architecture":"🌬️","Historic / gardens":"🌹","Dessert / food":"🍦","Activity / shopping":"🎲","Farm / seasonal food":"🍓","Scenic walking":"🚶","Seasonal / ambience":"🎄","Historic attraction":"🦚","Holiday event":"✨",Theater:"🎭","Scenic restaurant":"🌊","Scenic lounge":"🔥","Museum / restaurant":"🏛️",Gallery:"🖼️","Group activity":"🏎️","Guided experience":"🧭","Farm activity":"🍓","Seasonal attraction":"🌸",Brunch:"🥞","Public recreation":"🛹","Tour activity":"🚁",Workshop:"🕯️","Theme park":"🎢",Aquarium:"🐠"};
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem("sdtrip4:"+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem("sdtrip4:"+k,JSON.stringify(v))}catch(e){}}};
+const ORIG=Object.fromEntries(PLACES.map(p=>[p.id,{status:p.status,seq:p.seq,day:p.day}]));
+let saved=LS.get("state",{});
+for(const p of PLACES){const s=saved[p.id];if(s){if(p.status!=="unavailable"||s.status==="going")p.status=s.status;p.seq=s.seq;if(s.day)p.day=s.day}}
+let chosen=Object.assign({},DEFAULT_CHOSEN,LS.get("chosen",{}));
+let live=LS.get("live",false);
+let day=LS.get("day",1),view="plan",undoStack=[],done=LS.get("done",{});
+const persist=()=>{LS.set("chosen",chosen);LS.set("state",Object.fromEntries(PLACES.filter(p=>{const o=ORIG[p.id];return o.status!==p.status||o.seq!==p.seq||o.day!==p.day}).map(p=>[p.id,{status:p.status,seq:p.seq,day:p.day}])));LS.set("done",done)};
+
+function hav(a,b){const R=6371,r=x=>x*Math.PI/180;const dLa=r(b.lat-a.lat),dLo=r(b.lng-a.lng);const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function leg(a,b){const d=hav(a,b);if(d<0.75)return{mode:"walk",min:Math.max(2,Math.round(d*14)),km:d};const min=d<3?Math.round(4+d*1.35/0.5):d<25?Math.round(6+d*1.3/1.0):Math.round(6+d*1.3/1.75);return{mode:"drive",min:min+(b.extra||0),km:d}}
+function schedule(dn){
+  const raw=PLACES.filter(p=>p.day===dn&&p.status==="going").sort((a,b)=>a.seq-b.seq);const seen=new Set(),items=[];
+  for(const p of raw){if(p.pick){if(seen.has(p.pick))continue;seen.add(p.pick);const mem=raw.filter(x=>x.pick===p.pick);const ch=mem.find(x=>x.id===chosen[p.pick])||mem[0];items.push(Object.assign(Object.create(ch),{_group:p.pick,_members:mem}))}else items.push(p)}
+  let t=toMin(DAYINFO[dn].start),prev=SDSU,rows=[],drive=0,walk=0,started=false;const nd=new Date(),nowM=nd.getHours()*60+nd.getMinutes();
+  for(const p of items){if(live&&done[p.id]){rows.push({p,leg:{mode:"walk",min:0,km:0},arrive:t,start:t,end:t,flags:[],doneRow:true});prev=p;continue}
+    if(live&&!started){started=true;t=Math.max(t,nowM)}
+    const l=leg(prev,p);if(l.mode==="drive")drive+=l.min;else walk+=l.min;
+    let arrive=t+l.min,start=arrive,flags=[];const o=toMin(p.open),c=toMin(p.close);
+    if(o!=null&&arrive<o){const w=o-arrive;if(w>5)flags.push({k:"flag",t:`Opens ${fmt(o)}: you'd wait ${w} min. Drag it later or skip it.`});start=o}
+    const end=start+p.dur;
+    if(c!=null&&start>=c)flags.push({k:"bad",t:`Closed by then (closes ${fmt(c)})`});else if(c!=null&&end>c)flags.push({k:"flag",t:`Closes ${fmt(c)}, so keep it short`});
+    if(p.sunset){const s=toMin(SUNSET);if(Math.abs(start+Math.min(p.dur,40)/2-s)>50)flags.push({k:"flag",t:`Best near sunset (${fmt(s)}). Now ${start<s?"early":"late"}.`})}
+    if(start>toMin(SUNSET)+15&&/Hike|Scenic|Beach|Viewpoint|Nature|Walk|Garden|Park|Photo/.test(p.cat)&&!p.sunset)flags.push({k:"flag",t:"After dark"});
+    rows.push({p,leg:l,arrive,start,end,flags});t=end;prev=p}
+  const home=leg(prev,SDSU);home.min+=DAYINFO[dn].homeExtra;drive+=home.min;
+  return{rows,home,endHome:t+home.min,drive,walk};
+}
+
+/* ---------- PHOTOS ---------- */
+const pcache=LS.get("photos",{});
+const pending={};
+function photosFor(p){
+  const list=[];if(p.img)list.push({src:p.img,credit:"From your list",page:p.img});
+  const city=(p.area||"").split(" · ")[0];const web={src:`https://tse1.mm.bing.net/th?q=${encodeURIComponent(p.name+" "+city+" California")}&w=900&h=600&c=7&rs=1`,credit:"Web image search (may be approximate)",page:`https://www.google.com/search?tbm=isch&q=${encodeURIComponent(p.name+" "+city)}`};
+  const c=p.commons||(p.name.replace(/[—–(].*$/,"").trim()+" "+city);if(!c){list.push(web);return Promise.resolve(list)}
+  if(pcache[c])return Promise.resolve(list.concat(pcache[c]));
+  if(!pending[c]){const u=`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&gsrsearch=${encodeURIComponent(c+" filetype:bitmap")}&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1000`;
+    pending[c]=fetch(u).then(r=>r.json()).then(j=>{const pg=j.query?Object.values(j.query.pages).sort((a,b)=>a.index-b.index):[];
+      const out=pg.map(x=>x.imageinfo&&x.imageinfo[0]).filter(Boolean).filter(ii=>/\.(jpe?g|png|webp)$/i.test(ii.url)).slice(0,5).map(ii=>({src:ii.thumburl||ii.url,page:ii.descriptionurl,credit:((ii.extmetadata&&ii.extmetadata.Artist&&ii.extmetadata.Artist.value)||"Wikimedia Commons").replace(/<[^>]+>/g,"").slice(0,60)}));
+      pcache[c]=out;LS.set("photos",pcache);return out}).catch(()=>[])}
+  return pending[c].then(out=>{const l=list.concat(out);l.push(web);return l});
+}
+function placeholder(p){return `<div class="ph"><div><span class="em">${EMO[p.cat]||"📍"}</span><b>${esc(p.name)}</b><small>${esc(p.area)}</small></div></div>`}
+function fillGallery(el,p){
+  photosFor(p).then(list=>{if(!list.length)return;const tr=el.querySelector(".track");let ok=0;
+    tr.innerHTML="";list.forEach((ph,i)=>{const fig=document.createElement("div");const im=new Image();im.loading=i?"lazy":"eager";im.alt=p.name;im.referrerPolicy="no-referrer";
+      im.onerror=()=>{fig.remove();upd()};im.onload=()=>{ok++;upd()};im.src=ph.src;fig.appendChild(im);
+      const cr=document.createElement("a");cr.className="credit";cr.href=ph.page;cr.target="_blank";cr.rel="noopener";cr.textContent="📷 "+ph.credit;fig.appendChild(cr);tr.appendChild(fig)});
+    function upd(){const n=tr.children.length;if(!n){tr.innerHTML=placeholder(p);}el.querySelectorAll(".gnav,.gcount").forEach(x=>x.classList.toggle("hidden",n<2));const c=el.querySelector(".gcount");if(c)c.textContent=`1 / ${n}`}
+    upd();
+  });
+}
+function thumbInto(el,p){photosFor(p).then(l=>{if(!l.length)return;const im=new Image();im.referrerPolicy="no-referrer";im.alt="";let k=0;im.onerror=()=>{k++;if(l[k])im.src=l[k].src};im.onload=()=>{el.innerHTML="";el.appendChild(im)};im.src=l[0].src})}
+
+/* ---------- MAP ---------- */
+let map=null,layer=null;
+try{map=L.map("map",{scrollWheelZoom:false,zoomControl:true});L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(map);layer=L.layerGroup().addTo(map)}catch(e){map=null;$("#map").outerHTML='<p class="area">The map couldn\'t load here. Open the page in Chrome or Safari.</p>'}
+function drawMap(S){if(!map)return;layer.clearLayers();const col=DAYINFO[day].color;const pts=[[SDSU.lat,SDSU.lng]];
+  layer.addLayer(L.marker([SDSU.lat,SDSU.lng],{icon:L.divIcon({className:"",html:`<div class="mk" style="background:#0b2230">🏠</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).bindPopup("<b>SDSU</b>: start and finish"));
+  const inRoute=new Set(S.rows.flatMap(r=>[r.p.id,...(r.p._members||[]).map(m=>m.id)]));
+  PLACES.filter(p=>p.day===day&&p.orig&&!inRoute.has(p.id)).forEach(p=>{const off=p.status==="rejected"||p.status==="unavailable";
+    const m=L.marker([p.lat,p.lng],{zIndexOffset:500,icon:L.divIcon({className:"",html:`<div class="mk orig${off?" off":""}">⭐</div>`,iconSize:[26,26],iconAnchor:[13,13]})});
+    m.bindPopup(`<b>⭐ ${esc(p.name)}</b><br>${esc(p.area)}<br><small>From my original plan · now ${p.status==="maybe"?"Maybe":p.status==="rejected"?"Rejected":p.status==="unavailable"?"Not available":"in plan"}${p.reason?"<br>"+esc(p.reason):""}</small><br>${p.status!=="unavailable"?`<button class="b rs" data-restore="${p.id}" style="margin-top:6px">＋ Add back to plan</button> `:""}<button class="b dy" data-swap="${p.id}" style="margin-top:6px">📅 Day ${day===1?2:1}</button>`);layer.addLayer(m)});
+  PLACES.filter(p=>p.day===day&&p.status==="maybe"&&!p.orig).forEach(p=>{const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="mk maybe"></div>`,iconSize:[22,22],iconAnchor:[11,11]})});
+    m.bindPopup(`<b>${esc(p.name)}</b><br>${esc(p.area)} · Maybe<br><button class="b rs" data-restore="${p.id}" style="margin-top:6px">＋ Add to plan</button>`);layer.addLayer(m)});
+  S.rows.forEach((r,i)=>{pts.push([r.p.lat,r.p.lng]);const m=L.marker([r.p.lat,r.p.lng],{zIndexOffset:1000,icon:L.divIcon({className:"",html:`<div class="mk" style="background:${col}">${i+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]})});
+    m.bindPopup(`<b>${i+1}. ${esc(r.p.name)}</b><br>${fmt(r.start)}–${fmt(r.end)}<br><a href="#c-${r.p.id}">See card ↓</a>`);layer.addLayer(m)});
+  pts.push([SDSU.lat,SDSU.lng]);layer.addLayer(L.polyline(pts,{color:col,weight:3,dashArray:"6 8",opacity:.85}));
+  setTimeout(()=>{try{map.invalidateSize();map.fitBounds(L.latLngBounds(pts.length>2?pts.slice(1,-1):pts),{padding:[30,30]})}catch(e){}},60)}
+
+/* ---------- RENDER ---------- */
+const nav=p=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p.q||`${p.lat},${p.lng}`)}`;
+function render(){$("#liveBtn").setAttribute("aria-pressed",String(live));
+  document.querySelectorAll(".days button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.day===day)));
+  document.querySelectorAll(".views button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+  $("#planView").classList.toggle("hidden",view!=="plan");$("#boardView").classList.toggle("hidden",view!=="board");$("#nearView").classList.toggle("hidden",view!=="near");
+  const S=schedule(day),D=DAYINFO[day];
+  const cnt=s=>PLACES.filter(p=>p.day===day&&p.status===s).length;
+  $("#stats").innerHTML=[[S.rows.length,"stops in plan"],[fmt(S.endHome),"back at SDSU"],[dur(S.drive),"driving (est.)"],[cnt("maybe"),"maybe options"],[cnt("rejected"),"rejected"]].map(([b,s])=>`<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join("");
+  if(view==="plan"){renderPlan(S,D)}else if(view==="near")renderNear();else renderBoard();
+}
+function renderPlan(S,D){
+  $("#dayTitle").textContent=`${D.label}: ${D.title}`;$("#daySub").textContent=`Leave SDSU ${fmt(toMin(D.start))} · home ≈ ${fmt(S.endHome)}`;
+  const tl=$("#timeline");tl.className="tl"+(day===2?" d2":"");
+  let h=`<li class="leg static"><span class="pill">🏠 Leave SDSU <b>${fmt(toMin(D.start))}</b></span></li>`;
+  S.rows.forEach((r,i)=>{const p=r.p;
+    h+=`<li class="leg static"><span class="pill">${r.leg.mode==="walk"?"🚶":"🚗"} ${r.leg.min} min${r.leg.mode==="drive"?` · ${(r.leg.km*0.62*1.3).toFixed(0)} mi`:""}</span></li>`;
+    h+=`<li class="stopli" data-id="${p.id}" id="c-${p.id}"><article class="cardx ${done[p.id]?"done":""}" data-id="${p.id}">
+      <div class="gal" data-id="${p.id}"><div class="track">${placeholder(p)}</div><span class="num">${i+1}</span><button class="handle" aria-label="Drag to reorder">⠿ Drag</button>
+        <button class="gnav p hidden" aria-label="Previous photo">‹</button><button class="gnav n hidden" aria-label="Next photo">›</button><span class="gcount hidden"></span></div>
+      <div class="cb">${p._group?`<div class="pickhead">${PICKS[p._group].em} ${esc(PICKS[p._group].label)} · ${p._members.length} approved options</div>`:""}<div class="trow"><span class="time">${r.doneRow?"✓ Done":`${fmt(r.start)} – ${fmt(r.end)}`}</span><h3>${esc(p.name)}</h3></div>
+        ${p._group?`<div class="choices">${p._members.map(m=>`<button class="choice" aria-pressed="${m.id===p.id}" data-choose="${p._group}" data-cid="${m.id}">${esc(m.name)}</button>`).join("")}</div>`:""}
+        <div class="area">${esc(p.area)} · ${esc(p.cat)} · ${dur(p.dur)}</div>
+        <div class="tags">${(p.tags||[]).map(t=>`<span class="tag ${/TikTok|Your pick|icon|Viral/.test(t)?"hot":""}">${esc(t)}</span>`).join("")}<span class="tag">⏰ ${esc(p.hours)}</span><span class="tag">💵 ${esc(p.cost)}</span>${r.flags.map(f=>`<span class="tag ${f.k}">${f.k==="bad"?"⛔":"⚠️"} ${esc(f.t)}</span>`).join("")}</div>
+        <p class="desc">${p.desc}</p>
+        <div class="facts"><div><i>🅿️ Parking</i>${p.park}</div><div><i>🚻 Restroom</i>${esc(p.wc)}</div><div><i>🥗 Food</i>${esc(p.food)}</div></div>
+        ${p.warn?`<div class="warn">⚠️ ${esc(p.warn)}</div>`:""}
+        <div class="acts"><a class="b go" href="${nav(p)}" target="_blank" rel="noopener">🧭 Navigate</a>
+          <button class="b" data-done="${p.id}">${done[p.id]?"✓ Done":"Mark done"}</button>
+          <button class="b mb" data-move="${p.id}" data-to="maybe">→ Maybe</button>
+          <button class="b dy" data-swap="${p.id}">📅 Move to Day ${p.day===1?2:1}</button>
+          <button class="b rm" data-move="${p.id}" data-to="rejected">✕ Remove${p._group?" this option":""}</button>${p.src?`<a class="b" href="${esc(p.src)}" target="_blank" rel="noopener">ℹ️ Source</a>`:""}</div>
+        ${nearbyHTML(p)}
+      </div></article></li>`});
+  h+=`<li class="leg static"><span class="pill">🚗 ${S.home.min} min home · 🏠 back at SDSU <b>${fmt(S.endHome)}</b></span></li>`;
+  const mb=PLACES.filter(p=>p.day===day&&p.status==="maybe").sort((a,b)=>a.seq-b.seq);
+  if(mb.length)h+=`<li class="static" style="margin-top:18px"><div class="col maybe"><h3>Nearby maybes you can add <span class="n">${mb.length}</span></h3>${mb.slice(0,8).map(itemHTML).join("")}${mb.length>8?`<button class="b" data-view-go="board">See all ${mb.length} →</button>`:""}</div></li>`;
+  tl.innerHTML=h;
+  tl.querySelectorAll(".gal").forEach(g=>fillGallery(g,PLACES.find(x=>x.id===g.dataset.id)));
+  tl.querySelectorAll(".item .thumb").forEach(t=>thumbInto(t,PLACES.find(x=>x.id===t.dataset.id)));
+  drawMap(S);markNow(S);
+  if(window.Sortable){Sortable.create(tl,{handle:".handle",draggable:".stopli",animation:180,filter:".static",preventOnFilter:false,onEnd:()=>{
+    const ids=[...tl.querySelectorAll(".stopli")].map(li=>li.dataset.id);const items=ids.map(id=>PLACES.find(p=>p.id===id));const seqs=items.map(p=>p.seq).sort((a,b)=>a-b);const sync=()=>items.forEach(p=>{if(p.pick)PLACES.filter(x=>x.pick===p.pick&&x.day===p.day).forEach(x=>x.seq=p.seq)});
+    const before=snapshot();items.forEach((p,i)=>p.seq=seqs[i]);sync();undoStack.push(before);persist();render();toast("Order changed. Times updated.")}})}
+}
+function itemHTML(p){const acts={
+  going:`<button class="b mb" data-move="${p.id}" data-to="maybe">→ Maybe</button><button class="b rm" data-move="${p.id}" data-to="rejected">✕ Remove</button>`,
+  maybe:`<button class="b rs" data-move="${p.id}" data-to="going">＋ Add to plan</button><button class="b rm" data-move="${p.id}" data-to="rejected">✕ Reject</button>`,
+  rejected:`<button class="b rs" data-move="${p.id}" data-to="going">↩ Restore to plan</button><button class="b mb" data-move="${p.id}" data-to="maybe">→ Maybe</button>`,
+  unavailable:`<button class="b" data-move="${p.id}" data-to="going" title="Adds it anyway">Add anyway</button>`}[p.status]+`<button class="b dy" data-swap="${p.id}">📅 Day ${p.day===1?2:1}</button>`;
+  return `<div class="item"><div class="thumb" data-id="${p.id}">${EMO[p.cat]||"📍"}</div><div><h4>${esc(p.name)}</h4><p>${esc(p.area)} · ${esc(p.cat)} · ${dur(p.dur)} · ${esc(p.hours)}</p>${p.reason?`<div class="why">${esc(p.reason)}</div>`:""}<div class="acts">${acts}<a class="b" href="${nav(p)}" target="_blank" rel="noopener" aria-label="Map">🧭</a></div></div></div>`}
+function renderBoard(){
+  $("#boardDay").textContent=DAYINFO[day].label;
+  const all=PLACES.filter(p=>p.day===day);
+  const fill=(sel,vals,label)=>{const cur=sel.value;sel.innerHTML=`<option value="">${label}</option>`+[...new Set(vals)].sort().map(v=>`<option ${v===cur?"selected":""}>${esc(v)}</option>`).join("")};
+  fill($("#areaSel"),all.map(p=>p.area),"All areas");fill($("#catSel"),all.map(p=>p.cat),"All categories");
+  const q=$("#q").value.trim().toLowerCase(),a=$("#areaSel").value,c=$("#catSel").value;
+  const list=all.filter(p=>(!a||p.area===a)&&(!c||p.cat===c)&&(!q||[p.name,p.area,p.cat,p.desc,p.food].join(" ").toLowerCase().includes(q))).sort((x,y)=>x.seq-y.seq);
+  const cols=[["going","✅ Going"],["maybe","🤔 Maybe / not approved"],["rejected","✕ Rejected"],["unavailable","⛔ Closed / not available"]];
+  $("#cols").innerHTML=cols.map(([s,t])=>{const L=list.filter(p=>p.status===s);return `<div class="col ${s}"><h3>${t}<span class="n">${L.length}</span></h3>${L.map(itemHTML).join("")||'<p class="area" style="margin:6px">Nothing here.</p>'}</div>`}).join("");
+  $("#cols").querySelectorAll(".thumb").forEach(t=>thumbInto(t,PLACES.find(x=>x.id===t.dataset.id)));
+}
+function snapshot(){return PLACES.map(p=>[p.id,p.status,p.seq,p.day])}
+function restore(s){s.forEach(([id,st,sq,dy])=>{const p=PLACES.find(x=>x.id===id);p.status=st;p.seq=sq;if(dy)p.day=dy})}
+function move(id,to){const p=PLACES.find(x=>x.id===id);if(!p)return;undoStack.push(snapshot());const from=p.status;p.status=to;if(to==="rejected"&&!p.reason)p.reason="Removed by you";persist();render();
+  if(to==="going"){const S=schedule(p.day);const r=S.rows.find(r=>r.p.id===id||(r.p._members||[]).some(m=>m.id===id));if(!r){toast(`“${p.name}” added.`);return}const n=S.rows.indexOf(r)+1;toast(`Added “${p.name}” as stop ${n} at ${fmt(r.start)}. Home ≈ ${fmt(S.endHome)}.${r.flags.length?" ⚠️ "+r.flags[0].t:""}`)}
+  else toast(`“${p.name}” moved to ${to==="rejected"?"Rejected":to==="maybe"?"Maybe":to}. ${from==="going"?"Times updated.":""}`)}
+/* move a stop to the other day: it slots in right after the nearest planned stop on that day, so driving stays low */
+function swapDay(id){const p=PLACES.find(x=>x.id===id);if(!p)return;undoStack.push(snapshot());const to=p.day===1?2:1;
+  const tgt=PLACES.filter(x=>x.day===to&&x.status==="going"&&x.id!==id);let near=null,bd=1e9;for(const x of tgt){const d=hav(p,x);if(d<bd){bd=d;near=x}}
+  const after=near?tgt.filter(x=>x.seq>near.seq).map(x=>x.seq):[];const nxt=after.length?Math.min(...after):(near?near.seq+1:1);
+  p.day=to;p.seq=near?(near.seq+nxt)/2:(Math.max(0,...tgt.map(x=>x.seq))+1);
+  const mates=p.pick?PLACES.filter(x=>x!==p&&x.pick===p.pick&&x.day===to):[];if(mates.length)p.seq=mates[0].seq;
+  if(p.status==="rejected"||p.status==="unavailable")p.status="maybe";
+  if(done[id])delete done[id];persist();render();
+  const S=schedule(to);const r=S.rows.find(r=>r.p.id===id||(r.p._members||[]).some(m=>m.id===id));
+  toast(r?`“${p.name}” moved to Day ${to} as stop ${S.rows.indexOf(r)+1} at ${fmt(r.start)}${near?` (next to ${near.name})`:""}.${r.flags.length?" ⚠️ "+r.flags[0].t:""} Tap Undo to put it back.`:`“${p.name}” moved to Day ${to} (${p.status==="going"?"in the plan":"in Maybe"}). Tap Undo to put it back.`)}
+/* nearby options under each stop: your Maybe / Rejected / Closed places (and planned stops from the other day) close to this stop */
+const STL={maybe:["🤔","Maybe"],rejected:["✕","Rejected"],unavailable:["⛔","Closed / n/a"],going:["📅","Other day"]};
+function nearbyHTML(p){const inRoute=new Set();schedule(p.day).rows.forEach(r=>{inRoute.add(r.p.id);(r.p._members||[]).forEach(m=>inRoute.add(m.id))});
+  let R=3;let L=[];for(R of [3,6,10]){L=PLACES.filter(x=>x.id!==p.id&&!inRoute.has(x.id)&&!(x.status==="going"&&x.day===p.day)).map(x=>({x,d:hav(p,x)})).filter(o=>o.d<=R);if(L.length>=8)break}
+  L.sort((a,b)=>a.d-b.d);L=L.slice(0,30);if(!L.length)return "";
+  const order={maybe:0,going:1,rejected:2,unavailable:3};const cnt=s=>L.filter(o=>o.x.status===s).length;
+  return `<details class="near"><summary>📍 Want to do something nearby? <b>${L.length}</b> options within ${R} km <span class="nc">${cnt("maybe")?`🤔 ${cnt("maybe")}`:""} ${cnt("rejected")?`✕ ${cnt("rejected")}`:""} ${cnt("unavailable")?`⛔ ${cnt("unavailable")}`:""}</span></summary><ul>${L.sort((a,b)=>order[a.x.status]-order[b.x.status]||a.d-b.d).map(({x,d})=>{const st=STL[x.status];const t=d<0.75?`🚶 ${Math.max(1,Math.round(d*14))} min walk`:`🚗 ${Math.round(4+d*2)} min`;
+    return `<li class="ns-${x.status}"><span class="nst">${st[0]} ${st[1]}</span><div class="nb"><b>${esc(x.name)}</b><small>${esc(x.cat)} · ${t} · ${kmTxt(d)}${x.hours?` · ⏰ ${esc(String(x.hours).slice(0,60))}`:""}${x.reason?` · <i>${esc(x.reason)}</i>`:""}</small></div><button class="b rs" data-addhere="${x.id}" data-after="${p.id}">${x.status==="rejected"?"↩ Restore here":x.status==="unavailable"?"Add anyway":"＋ Add here"}</button></li>`}).join("")}</ul></details>`}
+function addHere(id,afterId){const q=PLACES.find(x=>x.id===id),a=PLACES.find(x=>x.id===afterId);if(!q||!a)return;undoStack.push(snapshot());
+  const nx=PLACES.filter(x=>x.day===a.day&&x.status==="going"&&x.seq>a.seq&&x.pick!==a.pick||(x.day===a.day&&x.status==="going"&&!a.pick&&x.seq>a.seq)).map(x=>x.seq);const n=nx.length?Math.min(...nx):a.seq+1;
+  q.day=a.day;q.seq=(a.seq+n)/2;q.status="going";if(q.pick&&q.pick!==a.pick){const m=PLACES.filter(x=>x.pick===q.pick&&x.day===q.day&&x!==q);m.forEach(x=>x.seq=q.seq)}persist();render();
+  const S=schedule(q.day);const r=S.rows.find(r=>r.p.id===id||(r.p._members||[]).some(m=>m.id===id));
+  toast(r?`Added “${q.name}” right after “${a.name}”: stop ${S.rows.indexOf(r)+1} at ${fmt(r.start)}.${r.flags.length?" ⚠️ "+r.flags[0].t:""} Tap Undo to take it out.`:`Added “${q.name}”.`)}
+/* ---------- NEAR ME ---------- */
+const kmTxt=d=>d<1?`${Math.max(10,Math.round(d*100)*10)} m · ${Math.max(30,Math.round(d*3281/10)*10)} ft`:`${d.toFixed(1)} km · ${(d*0.621).toFixed(1)} mi`;
+let gps=null,nearRef=LS.get("nearRef",""),nearFilt="all";
+function refPoint(){if(nearRef==="gps"&&gps)return {lat:gps.lat,lng:gps.lng,name:"your location"};const p=PLACES.find(x=>x.id===nearRef);if(p)return p;const S=schedule(day);const n=S.rows.find(r=>!done[r.p.id])||S.rows[0];return n?n.p:SDSU}
+function renderNear(){const ref=refPoint();const sel=$("#refSel");
+  const opts=[...(gps?[["gps","📡 My location"]]:[]),...schedule(day).rows.map((r,i)=>[r.p.id,`${i+1}. ${r.p.name}`])];
+  sel.innerHTML=opts.map(([v,t])=>`<option value="${v}" ${v===(nearRef||ref.id)?"selected":""}>${esc(t)}</option>`).join("");
+  const R=+$("#radSel").value;const all=PLACES.filter(x=>x.id!==ref.id).map(x=>({x,d:hav(ref,x)})).filter(o=>o.d<=R).sort((a,b)=>a.d-b.d);
+  const c=s=>all.filter(o=>s==="all"||o.x.status===s).length;
+  $("#nearChips").innerHTML=[["all","All"],["going","✅ Going"],["maybe","🤔 Maybe"],["rejected","✕ Rejected"],["unavailable","⛔ Closed"]].map(([k,t])=>`<button class="chip" data-nf="${k}" aria-pressed="${nearFilt===k}">${t} <b>${c(k)}</b></button>`).join("");
+  $("#nearMsg").textContent=`Distances from ${ref.name}${nearRef==="gps"?"":" (pick another stop above, or use your location)"}.`;
+  const L=all.filter(o=>nearFilt==="all"||o.x.status===nearFilt).slice(0,80);
+  $("#nearList").innerHTML=L.length?L.map(({x,d})=>{const t=d<0.75?`🚶 ${Math.max(1,Math.round(d*14))} min`:`🚗 ~${Math.round(4+d*1.6)} min`;const st=x.status==="going"?["✅","Going"+(x.day!==day?` · Day ${x.day}`:"")]:STL[x.status];
+    return `<li class="nr ns-${x.status}"><div class="nth" data-id="${x.id}"><span>${EMO[x.cat]||"📍"}</span></div><div class="nb"><div class="nt"><b>${esc(x.name)}</b><span class="nst">${st[0]} ${st[1]}</span></div>
+      <div class="nd"><span class="dist">${kmTxt(d)}</span><span>${t}</span><span>${esc(x.cat)}</span><span>${esc(x.area)}</span></div>
+      <small>⏰ ${esc(String(x.hours||"").slice(0,90))}${x.reason?` · <i>${esc(x.reason)}</i>`:""}</small>
+      <div class="acts"><a class="b go" href="${nav(x)}" target="_blank" rel="noopener">🧭 Go</a>${x.status==="going"?(x.day!==day?`<button class="b dy" data-swap="${x.id}">📅 Move to Day ${day}</button>`:`<a class="b" href="#c-${x.id}" data-view-go="plan">See in plan</a>`):`<button class="b rs" data-move="${x.id}" data-to="going">${x.status==="rejected"?"↩ Restore":"＋ Add"} to plan</button>`}${x.status==="maybe"?`<button class="b rm" data-move="${x.id}" data-to="rejected">✕</button>`:""}</div></div></li>`}).join(""):`<li class="area">Nothing within ${R} km. Try a bigger distance.</li>`;
+  $("#nearList").querySelectorAll(".nth").forEach(t=>{const p=PLACES.find(x=>x.id===t.dataset.id);photosFor(p).then(l=>{if(!l.length)return;const im=new Image();im.referrerPolicy="no-referrer";im.alt="";im.onload=()=>{t.innerHTML="";t.appendChild(im)};let k=0;im.onerror=()=>{k++;if(l[k])im.src=l[k].src};im.src=l[0].src})})}
+$("#refSel").onchange=e=>{nearRef=e.target.value;LS.set("nearRef",nearRef);renderNear()};$("#radSel").onchange=renderNear;
+$("#gpsBtn").onclick=()=>{if(!navigator.geolocation){toast("Location isn't available in this browser.");return}$("#gpsBtn").textContent="📡 Finding you…";
+  navigator.geolocation.getCurrentPosition(pos=>{gps={lat:pos.coords.latitude,lng:pos.coords.longitude};nearRef="gps";$("#gpsBtn").textContent="📡 Update my location";renderNear()},()=>{$("#gpsBtn").textContent="📡 Use my location";toast("Couldn't get your location. Allow location access, or pick a stop instead.")},{enableHighAccuracy:true,timeout:10000})};
+let tt;function toast(m){$("#toastMsg").textContent=m;$("#toast").classList.add("show");clearTimeout(tt);tt=setTimeout(()=>$("#toast").classList.remove("show"),6000)}
+function markNow(S){document.querySelectorAll(".cardx.now").forEach(x=>x.classList.remove("now"));const n=new Date(),m=n.getHours()*60+n.getMinutes();let cur=null;for(const r of S.rows)if(r.start<=m)cur=r;cur=cur||S.rows[0];if(cur){const el=document.querySelector(`.cardx[data-id="${cur.p.id}"]`);el&&el.classList.add("now");return el}}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,[data-view-go]");if(!t)return;
+  if(t.dataset.day){day=+t.dataset.day;LS.set("day",day);render();return}
+  if(t.dataset.view){view=t.dataset.view;render();return}
+  if(t.dataset.viewGo){view=t.dataset.viewGo;render();scrollTo({top:$("#boardView").offsetTop-90});return}
+  if(t.dataset.choose){chosen[t.dataset.choose]=t.dataset.cid;persist();render();toast("Choice updated. Times recalculated.");return}
+  if(t.dataset.nf){nearFilt=t.dataset.nf;renderNear();return}
+  if(t.dataset.addhere){addHere(t.dataset.addhere,t.dataset.after);return}
+  if(t.dataset.swap){swapDay(t.dataset.swap);map&&map.closePopup();return}
+  if(t.dataset.move){move(t.dataset.move,t.dataset.to);return}
+  if(t.dataset.restore){move(t.dataset.restore,"going");map&&map.closePopup();return}
+  if(t.dataset.done){done[t.dataset.done]=!done[t.dataset.done];persist();render();return}
+  if(t.classList.contains("gnav")){const tr=t.parentElement.querySelector(".track");tr.scrollBy({left:(t.classList.contains("n")?1:-1)*tr.clientWidth,behavior:"smooth"});return}
+});
+document.addEventListener("scroll",e=>{const tr=e.target;if(tr.classList&&tr.classList.contains("track")){const c=tr.parentElement.querySelector(".gcount");if(c)c.textContent=`${Math.round(tr.scrollLeft/tr.clientWidth)+1} / ${tr.children.length}`}},true);
+$("#undoBtn").onclick=()=>{const s=undoStack.pop();if(s){restore(s);persist();render();toast("Undone.")}};
+$("#resetBtn").onclick=()=>{undoStack.push(snapshot());PLACES.forEach(p=>{p.status=ORIG[p.id].status;p.seq=ORIG[p.id].seq;p.day=ORIG[p.id].day});done={};chosen=Object.assign({},DEFAULT_CHOSEN);persist();render();toast("Back to the original plan.")};
+$("#liveBtn").onclick=()=>{live=!live;LS.set("live",live);render();toast(live?"Live mode on: tap “Mark done” as you go, and the rest of the day re-times from right now.":"Live mode off: showing the planned times.")};
+$("#nowBtn").onclick=()=>{view="plan";render();const el=markNow(schedule(day));el&&el.scrollIntoView({behavior:"smooth",block:"start"})};
+$("#copyBtn").onclick=()=>{const txt=[1,2].map(d=>{const S=schedule(d);return `${DAYINFO[d].label}: ${DAYINFO[d].title}\n`+`5:00 AM Leave SDSU\n`+S.rows.map(r=>`${fmt(r.start)} ${r.p.name}`).join("\n")+`\n${fmt(S.endHome)} Back at SDSU`}).join("\n\n");
+  const ok=()=>toast("Plan copied. Paste it into your group chat.");if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok,()=>{prompt("Copy:",txt)});else prompt("Copy:",txt)};
+["#q","#areaSel","#catSel"].forEach(s=>$(s).addEventListener("input",renderBoard));
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest(".track")&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const tr=e.target.closest(".track");tr.scrollBy({left:(e.key==="ArrowRight"?1:-1)*tr.clientWidth,behavior:"smooth"})}});
+render();
+}
+</script>
+</body>
+</html>
